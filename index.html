@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHEDMTI | خدمتي</title>
+<style>
+:root{--navy:#102b4e;--blue:#1d4e89;--pale:#edf3fa;--ink:#182536;--muted:#66758a;--white:#fff;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px max(5%,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px}.tag{font-size:12px;color:#d9e6f5}
+main{max-width:1100px;margin:26px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#102b4e,#1d4e89);color:white;padding:28px;border-radius:20px;margin-bottom:20px}
+h1{margin:0 0 8px;font-size:26px}.hero p{margin:0;color:#e0eaf5;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px #17375e0a}
+.card h2,.card h3{margin-top:0;color:var(--navy)}.card p{color:var(--muted);line-height:1.7}
+button,.btn{border:0;border-radius:10px;background:var(--navy);color:white;padding:12px 16px;font-weight:bold;cursor:pointer;font-size:14px}
+button.secondary{background:var(--pale);color:var(--navy);border:1px solid var(--line)}
+button.light{background:white;color:var(--navy)}button:hover{filter:brightness(1.08)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd6e3;border-radius:9px;margin:6px 0 14px;font:inherit;background:white}
+label{font-size:13px;font-weight:bold;color:#34465b}small,.muted{color:var(--muted)}
+section.view{display:none}section.view.active{display:block}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.back{margin-bottom:14px}.pill{display:inline-block;background:#e8f1fb;color:#174574;padding:5px 9px;border-radius:30px;font-size:12px}
+.category{display:flex;align-items:center;gap:12px}.emoji{font-size:27px;background:var(--pale);padding:10px;border-radius:12px}
+.notice{padding:12px;background:#fff7df;border:1px solid #f0dfaa;border-radius:10px;color:#745a15;line-height:1.7}
+.success{padding:12px;background:#eaf7ef;border:1px solid #c7e8d1;border-radius:10px;color:#176239;line-height:1.7}
+footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.photo{height:100px;border:1px dashed #9aacc0;border-radius:12px;display:grid;place-items:center;color:#6c7d91;background:#f8fafc;margin:8px 0}
+@media(max-width:600px){main{margin:16px auto}.hero{padding:22px}.hero h1{font-size:22px}}
+</style></head>
+<body>
+<header><div><div class="logo">KHEDMTI خدمتي</div><div class="tag">خدمتك تلقاها، وين ما تكون.</div></div><div class="tag">منصة الخدمات والحرفيين في تونس</div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><h1>مرحبا بيك في خدمتي</h1><p>تلقى الحرفي المناسب، تشوف أعماله وتطلب خدمتك بكل سهولة.</p></div>
+ <div class="grid">
+  <div class="card"><h2>👤 فضاء الحريف</h2><p>ادخل برقم هاتفك واطلب الخدمة اللي تحتاجها.</p><label>رقم الهاتف</label><input id="customerPhone" placeholder="مثال: 2X XXX XXX" inputmode="tel"><button onclick="customerLogin()">الدخول للحريف</button><div id="customerMsg"></div></div>
+  <div class="card"><h2>🧰 فضاء الحرفي</h2><p>دخول خاص للحرفيين المقبولين بعد التثبت من الخبرة والوثائق.</p><label>كود الحرفي</label><input id="proCode" placeholder="أدخل الكود الخاص"><button onclick="professionalLogin()">دخول الحرفي</button><div id="proMsg"></div></div>
+  <div class="card"><h2>🤝 تحب تنضم للحرفيين؟</h2><p>ابعثلنا مطلب انضمام. الإدارة تراجع خبرتك وبعد القبول تتحصل على كود خاص.</p><button class="secondary" onclick="show('join')">طلب الانضمام</button></div>
+ </div>
+ <div class="notice" style="margin-top:18px">نسخة تجريبية: التثبت بالـSMS، إرسال المطالب للإدارة، وإصدار الأكواد الحقيقي يتطلب ربط قاعدة بيانات وخادم آمن. الأزرار هنا تعرض طريقة العمل فقط.</div>
+</section>
+<section id="join" class="view">
+ <button class="secondary back" onclick="show('home')">← رجوع</button><div class="card"><h2>طلب انضمام حرفي</h2><p>عمّر المعلومات التالية. وثائقك تكون للإدارة فقط وما تظهرش للحرفاء.</p>
+ <form onsubmit="submitJoin(event)">
+ <div class="row"><div><label>الاسم واللقب</label><input required id="jname"></div><div><label>رقم الهاتف</label><input required id="jphone" inputmode="tel"></div></div>
+ <div class="row"><div><label>الاختصاص</label><select id="jspec" required><option value="">اختار الاختصاص</option><option>سبّاك</option><option>كهربائي</option><option>دهّان / رسّام</option><option>نجّار</option><option>مكيّف وتبريد</option><option>تنظيف</option><option>ميكانيكي</option><option>حدائقي</option><option>ديكور وفنون</option><option>اختصاص آخر</option></select></div><div><label>الولاية</label><input required id="jregion" placeholder="مثال: صفاقس"></div></div>
+ <label>التكوين أو الشهادة والخبرة</label><textarea id="jexperience" required rows="3" placeholder="اسم مركز التكوين، الشهادة، سنوات الخبرة..."></textarea>
+ <label>معلومات إضافية عن أعمالك</label><textarea id="jwork" rows="3" placeholder="اشرح نوع الخدمات اللي تقدم فيها"></textarea>
+ <div class="photo">📷 في التطبيق النهائي: إرفاق شهادة التكوين وصور الأعمال</div>
+ <label><input type="checkbox" required style="width:auto;margin-left:6px"> نأكد اللي المعلومات صحيحة ونوافق على مراجعتها من الإدارة.</label><br><button type="submit">إرسال مطلب الانضمام</button>
+ </form><div id="joinResult"></div></div>
+</section>
+<section id="customer" class="view">
+ <div class="topline"><div><span class="pill">فضاء الحريف</span><h2>شنوّة الخدمة اللي تحتاجها؟</h2></div><button class="secondary" onclick="show('home')">خروج</button></div>
+ <div class="card"><label>فتّش على خدمة</label><input id="searchService" placeholder="مثال: تصليح حنفية..." oninput="filterCategories()"><label>المنطقة</label><input id="customerRegion" placeholder="الولاية أو المعتمدية">
+ <h3>اختار الاختصاص</h3><div class="grid" id="categories">
+ </div></div><div class="card" style="margin-top:16px"><h3>كيفاش تخدم خدمتي؟</h3><p>1. تختار الاختصاص والمنطقة. 2. تظهرلك قائمة الحرفيين المقبولين وصور أعمالهم. 3. تبعث طلب وتستنى التأكيد. 4. بعد إتمام الخدمة تنجم تقيّم التجربة.</p></div>
+</section>
+<section id="results" class="view">
+ <button class="secondary back" onclick="show('customer')">← رجوع</button><div class="card"><span class="pill">نتائج البحث – نموذج توضيحي</span><h2 id="chosenTitle">الحرفيين</h2><p>في النسخة الحقيقية تظهر هنا الحسابات المقبولة حسب الاختصاص والمنطقة، مع المسافة والتقييم.</p>
+ <div class="grid"><div class="card"><h3>حرفي موثّق – مثال</h3><div class="photo">صور أعمال الحرفي</div><p>⭐ 4.8 · 23 تقييم</p><p>صور أعمال، وصف الخدمة، والمنطقة.</p><button onclick="show('request')">اطلب الخدمة</button></div><div class="card"><h3>حرفي موثّق – مثال 2</h3><div class="photo">صور أعمال الحرفي</div><p>⭐ 4.6 · 15 تقييم</p><p>ملف مهني مع أعمال سابقة.</p><button onclick="show('request')">اطلب الخدمة</button></div></div>
+ <div class="notice" style="margin-top:14px">الأسماء والتقييمات هنا أمثلة فقط وليست حرفيين حقيقيين.</div></div>
+</section>
+<section id="request" class="view"><button class="secondary back" onclick="show('results')">← رجوع</button><div class="card"><h2>طلب خدمة</h2><label>اشرح المشكلة أو الخدمة المطلوبة</label><textarea rows="4" placeholder="اكتب التفاصيل..."></textarea><label>العنوان أو المنطقة</label><input placeholder="الولاية، المعتمدية، الحي"><label>وقت مناسب للتواصل</label><select><option>في أقرب وقت</option><option>اليوم</option><option>غدوة</option><option>موعد آخر نتفق عليه</option></select><button onclick="alert('هذا نموذج تجريبي. في التطبيق الحقيقي يُرسل الطلب للحرفيين المناسبين بعد موافقتك.')">تأكيد الطلب التجريبي</button></div></section>
+<section id="professional" class="view"><div class="topline"><div><span class="pill">فضاء الحرفي</span><h2>ملفك المهني</h2></div><button class="secondary" onclick="show('home')">خروج</button></div><div class="card"><h3>مرحبا بالحرفي المقبول</h3><p>هنا يضيف الحرفي وصف خدماته، اختصاصه، مناطق العمل وصور الأعمال المنجزة.</p><div class="photo">📷 إضافة صور الأعمال (في النسخة النهائية)</div><button onclick="alert('سيتم ربط رفع الصور بملف تخزين آمن في مرحلة التطوير التالية.')">إضافة صور أعمال</button></div></section>
+<section id="admin" class="view"><button class="secondary back" onclick="show('home')">← رجوع</button><div class="card"><h2>لوحة الإدارة – تصور أولي</h2><p>تراجع الإدارة مطالب الانضمام، تتثبت من الشهادات والخبرة، ثم توافق أو ترفض. بعد الموافقة يصدر كود فردي للحرفي.</p><div id="adminItems">مطالب الانضمام الجديدة تظهر هنا بعد ربط قاعدة البيانات.</div><div class="notice">لوحة الإدارة الحقيقية يلزمها حساب إداري محمي وصلاحيات خاصة، وما تكونش مفتوحة للعموم.</div></div></section>
+</main><footer>KHEDMTI · نموذج أولي قابل للتطوير · تونس</footer>
+<script>
+const cats=[['🚰','سباكة'],['⚡','كهرباء'],['🎨','دهان ورسم'],['🪚','نجارة'],['❄️','تكييف وتبريد'],['🧹','تنظيف'],['🚗','ميكانيك'],['🌿','حدائق'],['🛋️','ديكور وفنون'],['🚚','نقل ومساعدة']];
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function customerLogin(){let p=document.getElementById('customerPhone').value.trim();if(p.length<8){document.getElementById('customerMsg').innerHTML='<p class="muted">اكتب رقم هاتف صحيح.</p>';return}document.getElementById('customerMsg').innerHTML='<p class="success">في التطبيق الحقيقي نبعثولك كود SMS للتثبت. دخلت تو للنسخة التجريبية.</p>';setTimeout(()=>show('customer'),500)}
+function professionalLogin(){let c=document.getElementById('proCode').value.trim();if(c==='KHEDMTI-TEST'){show('professional')}else{document.getElementById('proMsg').innerHTML='<p class="muted">الكود غير صحيح. كود الاختبار التجريبي: KHEDMTI-TEST</p>'}}
+function submitJoin(e){e.preventDefault();let obj={name:jname.value,phone:jphone.value,specialty:jspec.value,region:jregion.value,experience:jexperience.value};let arr=JSON.parse(localStorage.getItem('khedmtiApplications')||'[]');arr.push(obj);localStorage.setItem('khedmtiApplications',JSON.stringify(arr));joinResult.innerHTML='<div class="success">تم تسجيل المطلب في هذا المتصفح كنموذج تجريبي. في التطبيق الحقيقي يصل للإدارة بطريقة آمنة.</div>';e.target.reset()}
+function renderCats(list=cats){categories.innerHTML=list.map(c=>`<div class="card category"><span class="emoji">${c[0]}</span><div><b>${c[1]}</b><br><button class="secondary" style="margin-top:8px" onclick="choose('${c[1]}')">اختار</button></div></div>`).join('')}
+function choose(s){chosenTitle.textContent='حرفيو: '+s;show('results')}
+function filterCategories(){let q=searchService.value.trim();renderCats(cats.filter(c=>c[1].includes(q)))}
+renderCats();
+</script></body></html>
